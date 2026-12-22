@@ -1,7 +1,7 @@
 const RESUME = {
   name: "Ethan Lin Wong",
   tagline: "Master of Data Science graduate of UC Irvine, December 2026",
-  photo: "assets/photo.jpg",
+  photo: "assets/photo.jpeg",
   about: [
     "Hi! I'm Ethan, a Data Science graduate with a Master's from UC Irvine. At my core, I love taking messy, complex data and turning it into something clear, visual, and easy to understand, whether that's an intuitive diagram, a clean plot, or a slide deck. Right now I'm a research assistant at the Fortin Lab, where I'm working with collaborators to publish our findings from a post-hoc analysis of rat brain recordings, looking at how single neurons and combined brain signals carry information about memory.",
     "While I'm really interested in cognitive science, healthcare, and a lot of AI and ML, I'd love to expand and diversify my portfolio to challenge myself with new areas and problems. In my free time, you can usually find me playing D&D with friends or making random coding projects. Right now I'm focused on my research and on coding projects that help my D&D group, like custom scripts and a website.",

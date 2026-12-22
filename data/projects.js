@@ -26,9 +26,9 @@ const PROJECTS = [
     summary: "Rats smelled a fixed series of five odors while electrodes recorded two kinds of signals from the hippocampus, a brain region central to memory. Spikes are single neurons firing, and the local field potential (LFP) is the combined activity of many neurons. We asked whether the two carry the same information about an odor. I led the part of our five-person team's analysis that looked at the two signals together, tetrode by tetrode, where a tetrode is a bundle of four electrodes. The signals carried largely overlapping information but were organized differently: LFP information was similar between neighboring tetrodes, spike information showed no spatial pattern, and only 5 of the 20 to 22 tetrodes per rat were needed to nearly match full accuracy in 3 of 5 rats.",
     tags: ["Neuroscience", "Spikes and LFP", "Multimodal Analysis", "Decoding"],
     items: [
+      { label: "Final report", url: "assets/hippocampal-capstone/final-report.pdf" },
       { label: "Poster", url: "assets/hippocampal-capstone/poster.pdf" },
       { label: "Check-up 3: Final presentation", url: "assets/hippocampal-capstone/check-up-3-final-presentation.pdf" },
-      { label: "Final report", url: "assets/hippocampal-capstone/final-report.pdf" },
       { label: "Check-up 2: Analysis and findings", url: "assets/hippocampal-capstone/check-up-2-analysis.pdf" },
       { label: "Check-up 1: Exploratory data analysis", url: "assets/hippocampal-capstone/check-up-1-eda.pdf" }
     ]
