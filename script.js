@@ -15,21 +15,42 @@ function anchor(label, href) {
   return a;
 }
 
-function buildViewer(item) {
+function resolveItem(item) {
+  const url = (item.url || item.file || "").trim();
+  if (!url) return { kind: "soon" };
+  if (item.type === "link") return { kind: "link", open: url };
+  let m = url.match(/docs\.google\.com\/presentation\/d\/(e\/)?([\w-]+)/);
+  if (m) {
+    return { kind: "embed", open: url, src: "https://docs.google.com/presentation/d/" + (m[1] || "") + m[2] + "/embed?start=false&loop=false" };
+  }
+  m = url.match(/docs\.google\.com\/document\/d\/(e\/)?([\w-]+)/);
+  if (m) {
+    const base = "https://docs.google.com/document/d/" + (m[1] || "") + m[2];
+    return { kind: "embed", open: url, src: m[1] ? base + "/pub?embedded=true" : base + "/preview" };
+  }
+  m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return { kind: "embed", open: url, src: "https://drive.google.com/file/d/" + m[1] + "/preview" };
+  if (/\.(png|jpe?g|gif|webp|svg)(\?|#|$)/i.test(url)) return { kind: "image", open: url, src: url };
+  if (/\.pdf(\?|#|$)/i.test(url)) return { kind: "embed", open: url, src: url };
+  return { kind: "link", open: url };
+}
+
+function buildViewer(item, info) {
   const box = el("div", "viewer");
-  if (item.type === "image") {
+  if (info.kind === "image") {
     const img = el("img");
-    img.src = item.file;
+    img.src = info.src;
     img.alt = item.label;
     box.appendChild(img);
   } else {
     const frame = el("iframe");
-    frame.src = item.file;
+    frame.src = info.src;
     frame.title = item.label;
     frame.loading = "lazy";
+    frame.allowFullscreen = true;
     box.appendChild(frame);
   }
-  box.appendChild(anchor("Open in a new tab", item.file));
+  box.appendChild(anchor("Open in a new tab", info.open));
   return box;
 }
 
@@ -39,8 +60,16 @@ function buildMaterials(project) {
   let openButton = null;
 
   project.items.forEach(function (item) {
-    if (item.type === "link") {
-      wrap.appendChild(anchor(item.label, item.file));
+    const info = resolveItem(item);
+    if (info.kind === "soon") {
+      const pending = el("button", "", item.label + " (coming soon)");
+      pending.type = "button";
+      pending.disabled = true;
+      wrap.appendChild(pending);
+      return;
+    }
+    if (info.kind === "link") {
+      wrap.appendChild(anchor(item.label, info.open));
       return;
     }
     const button = el("button", "", item.label);
@@ -52,7 +81,7 @@ function buildMaterials(project) {
       if (openButton) openButton.setAttribute("aria-expanded", "false");
       openButton = null;
       if (!wasOpen) {
-        viewerSlot.appendChild(buildViewer(item));
+        viewerSlot.appendChild(buildViewer(item, info));
         button.setAttribute("aria-expanded", "true");
         openButton = button;
       }
