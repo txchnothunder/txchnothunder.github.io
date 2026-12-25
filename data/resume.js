@@ -78,7 +78,7 @@ const RESUME = {
     { label: "Machine Learning", items: "Deep Neural Networks (CNN, RNN), Reinforcement Learning, Supervised & Unsupervised Learning, Logistic Regression (GLM), Random Forest, XGBoost, Scikit-learn, Model Explainability (SHAP)" },
     { label: "Programming", items: "Python, R, SQL (PostgreSQL/PostGIS, MySQL), C++, Bash" },
     { label: "Libraries", items: "PyTorch, TensorFlow, Keras, NumPy, Pandas, GeoPandas, SciPy, Matplotlib, Seaborn, Plotly" },
-    { label: "Data & Statistics", items: "Signal Processing (FFT), Cross-Validation, Time Series Analysis, Bayesian Inference, A/B Testing" },
+    { label: "Data & Statistics", items: "Signal Processing (FFT), Cross-Validation, Time Series Analysis, Bayesian Inference, A/B Testing, Biostatistics" },
     { label: "Tools", items: "Docker, Git/GitHub, Tableau, Jupyter Notebooks, LaTeX" }
   ]
 };
